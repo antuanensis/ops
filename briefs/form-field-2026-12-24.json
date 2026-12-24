@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "channel": "form-field",
+  "date": "2026-12-24",
+  "slot": "08:30",
+  "timezone": "Europe/Madrid",
+  "promise": "Explain one visual phenomenon in four scenes.",
+  "format": "vertical_video",
+  "length_seconds": 18,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "profile": "general",
+  "purpose": "local_evaluation",
+  "story": {
+    "title": "One dot. Two rhythms.",
+    "premise": "How two simple oscillations trace a Lissajous curve.",
+    "caption": "One dot, two rhythms. A quarter-cycle phase shift and equal frequencies draw a circle; changing the ratio changes the path. #visualmath #lissajous",
+    "beats": [
+      {
+        "id": "scene-1",
+        "start": 0.0,
+        "end": 4.5,
+        "text": "Two coordinated motions can produce a perfect circle.",
+        "evidence_ids": [
+          "fact-1"
+        ],
+        "template": "lissajous",
+        "params": {
+          "a": 1,
+          "b": 1,
+          "delta": 1.5707963267948966,
+          "label": "1 : 1"
+        }
+      },
+      {
+        "id": "scene-2",
+        "start": 4.5,
+        "end": 9.0,
+        "text": "The ratio changes how many regions the dot visits.",
+        "evidence_ids": [
+          "fact-2"
+        ],
+        "template": "lissajous",
+        "params": {
+          "a": 2,
+          "b": 3,
+          "delta": 0.0,
+          "label": "2 : 3"
+        }
+      },
+      {
+        "id": "scene-3",
+        "start": 9.0,
+        "end": 13.5,
+        "text": "More crossings appear as the numbers change.",
+        "evidence_ids": [
+          "fact-3"
+        ],
+        "template": "lissajous",
+        "params": {
+          "a": 3,
+          "b": 4,
+          "delta": 0.0,
+          "label": "3 : 4"
+        }
+      },
+      {
+        "id": "scene-4",
+        "start": 13.5,
+        "end": 18.0,
+        "text": "The trace closes when the frequency ratio is an integer pair.",
+        "evidence_ids": [
+          "fact-4"
+        ],
+        "template": "lissajous",
+        "params": {
+          "a": 5,
+          "b": 6,
+          "delta": 0.0,
+          "label": "5 : 6"
+        }
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "fact-1",
+      "fact": "With equal amplitudes, a = b = 1 and a quarter-cycle phase shift, the two motions trace a circle.",
+      "source": "Wolfram MathWorld \u00b7 Lissajous Curve",
+      "source_url": "https://mathworld.wolfram.com/LissajousCurve.html",
+      "retrieved_at": "2026-12-24",
+      "digest": "684148cd05b9f9d6359691c4700b5a5e9954a1b97e6399333c1fc992c389938e",
+      "credit": "MathWorld \u00b7 Lissajous Curve",
+      "rights_ref": "reference-only; mathematical formula not redistributed",
+      "expires": "2099-12-31"
+    },
+    {
+      "id": "fact-2",
+      "fact": "Changing the frequency ratio to 2 : 3 makes the path pass through more regions before it closes.",
+      "source": "Wolfram MathWorld \u00b7 Lissajous Curve",
+      "source_url": "https://mathworld.wolfram.com/LissajousCurve.html",
+      "retrieved_at": "2026-12-24",
+      "digest": "48094f1f04cbb9df980ff03997022dd6c64787274ec0d1417244ce24b3018698",
+      "credit": "MathWorld \u00b7 Lissajous Curve",
+      "rights_ref": "reference-only; mathematical formula not redistributed",
+      "expires": "2099-12-31"
+    },
+    {
+      "id": "fact-3",
+      "fact": "A 3 : 4 ratio adds further crossings while the motion still repeats.",
+      "source": "Wolfram MathWorld \u00b7 Lissajous Curve",
+      "source_url": "https://mathworld.wolfram.com/LissajousCurve.html",
+      "retrieved_at": "2026-12-24",
+      "digest": "b4d50058c5632fbe90f622d0fa3e98daf1caeae11d12ba64dd9bd0d8498cbdd7",
+      "credit": "MathWorld \u00b7 Lissajous Curve",
+      "rights_ref": "reference-only; mathematical formula not redistributed",
+      "expires": "2099-12-31"
+    },
+    {
+      "id": "fact-4",
+      "fact": "Integer frequency ratios close the path; 5 : 6 returns the dot to its start after one full cycle.",
+      "source": "Wolfram MathWorld \u00b7 Lissajous Curve",
+      "source_url": "https://mathworld.wolfram.com/LissajousCurve.html",
+      "retrieved_at": "2026-12-24",
+      "digest": "004d67208c6735bf578e1849c1a8dfd1f61e19cc4e877c5e4a03c1cd8a7100fe",
+      "credit": "MathWorld \u00b7 Lissajous Curve",
+      "rights_ref": "reference-only; mathematical formula not redistributed",
+      "expires": "2099-12-31"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "procedural-renderer-v1",
+      "kind": "code",
+      "profile": "general",
+      "permissions": {
+        "run": "allow",
+        "use_output": "allow",
+        "modify": "allow",
+        "commercial": "allow",
+        "redistribute": "allow",
+        "restricted_use": "deny"
+      },
+      "terms": {
+        "name": "project-original",
+        "version": "1",
+        "digest": "939cb71a9a4132dc36e6e2dfabf59f96d1b15b5f218cdebea12f263469b6041a"
+      },
+      "expires": "2099-12-31"
+    }
+  ]
+}

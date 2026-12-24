@@ -1,3 +1,19 @@
 #!/usr/bin/env sh
-printf '%s\n' 'BLOCKED: project verification is not configured. Configure stack-specific checks and matching CI during kickoff.' >&2
-exit 2
+set -eu
+
+PY=.venv/bin/python
+if [ ! -x "$PY" ]; then
+  printf '%s\n' 'Missing .venv. Run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt' >&2
+  exit 2
+fi
+
+for tool in ffmpeg ffprobe; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    printf 'Missing required tool: %s\n' "$tool" >&2
+    exit 2
+  fi
+done
+
+$PY -m ruff check .
+$PY -m compileall -q loom tests
+$PY -m unittest discover -s tests -t . -v

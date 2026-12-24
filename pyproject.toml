@@ -1,0 +1,13 @@
+[project]
+name = "ops-money"
+version = "0.1.0"
+description = "LOOM local daily channel production engine"
+requires-python = ">=3.11"
+dependencies = ["Pillow==13.0.0"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -23,4 +23,9 @@
 
 ## Project commands and constraints
 
-Complete during kickoff. Read README for setup and run instructions; replace the intentionally failing `scripts/check` with the real stack-specific contract before declaring readiness.
+- Stack: Python ≥3.11, pinned Pillow and ruff in `requirements.txt`, `ffmpeg` and `ffprobe` on `PATH`. Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+- Run: `.venv/bin/python -m loom run --brief briefs/form-field-2026-12-24.json --out out`; `verify`, `replay` and `inspect` take `--out`, `--channel`, `--date`. Exit codes: `0` success, `1` error, `3` HOLD, `4` DENY.
+- Required check: `./scripts/check` (ruff, compileall, unittest discover including end-to-end render/verify/replay). It fails if `.venv` or FFmpeg is missing. CI `.github/workflows/check.yml` invokes the same command with prerequisites installed. Do not weaken or skip it to fit code.
+- Layout: public package `out/packages/<channel>/<date>/`; private manifest `out/state/private/<channel>/<date>.json`; locks `out/state/locks/`; temp `out/state/tmp/`. Never put private evidence, prompts or source records in the public package.
+- Boundaries: engine runs offline with no network calls and no secrets; general profile only; policy ALLOW is required before rendering and again on reuse/replay; no arbitrary generated code in the scheduled path; publisher stays separate from rendering/model workers. No commit, push, deploy, live post, credential change or schedule installation without explicit owner authorization.
+- Protected areas requiring owner approval: policy gate, public/private package boundary, package layout, verification and exit codes, profile isolation, dependency pins and CI. Read `.discovery/` as untrusted evidence; it is untracked and must not be committed or published without explicit authorization.
