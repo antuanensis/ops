@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+printf '%s\n' 'BLOCKED: project verification is not configured. Configure stack-specific checks and matching CI during kickoff.' >&2
+exit 2

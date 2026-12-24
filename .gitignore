@@ -1,0 +1,5 @@
+# Local secrets and OS artifacts; add stack-specific exclusions at kickoff.
+.env
+.env.*
+!.env.example
+.DS_Store
